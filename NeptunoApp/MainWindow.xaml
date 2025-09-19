@@ -1,0 +1,50 @@
+﻿<Window x:Class="NeptunoApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Neptuno Database - Listados" Height="600" Width="1000"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Título y botones para Productos -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10">
+            <Label Content="LISTADO DE PRODUCTOS:" FontWeight="Bold" FontSize="14"/>
+            <Button Name="btnCargarProductos" Content="Cargar Productos" 
+                    Click="btnCargarProductos_Click" Margin="10,0" Padding="10,5"/>
+        </StackPanel>
+
+        <!-- DataGrid para Productos (Punto 3) -->
+        <DataGrid Grid.Row="1" Name="dgProductos" Margin="10" 
+                  AutoGenerateColumns="True" IsReadOnly="True"
+                  AlternatingRowBackground="LightGray"
+                  GridLinesVisibility="Horizontal"
+                  HeadersVisibility="Column"/>
+
+        <!-- Título y controles para Proveedores -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="10">
+            <Label Content="BUSCAR PROVEEDORES:" FontWeight="Bold" FontSize="14"/>
+            <Label Content="Contacto:"/>
+            <TextBox Name="txtNombreContacto" Width="120" Margin="5,0"/>
+            <Label Content="Ciudad:"/>
+            <TextBox Name="txtCiudad" Width="120" Margin="5,0"/>
+            <Button Name="btnBuscarProveedores" Content="Buscar Proveedores" 
+                    Click="btnBuscarProveedores_Click" Margin="10,0" Padding="10,5"/>
+            <Button Name="btnLimpiarProveedores" Content="Limpiar" 
+                    Click="btnLimpiarProveedores_Click" Margin="5,0" Padding="10,5"/>
+        </StackPanel>
+
+        <!-- DataGrid para Proveedores (Punto 6) -->
+        <DataGrid Grid.Row="3" Name="dgProveedores" Margin="10" 
+                  AutoGenerateColumns="True" IsReadOnly="True"
+                  AlternatingRowBackground="LightBlue"
+                  GridLinesVisibility="Horizontal"
+                  HeadersVisibility="Column"/>
+
+    </Grid>
+</Window>
